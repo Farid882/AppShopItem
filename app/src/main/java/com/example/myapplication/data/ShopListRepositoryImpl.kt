@@ -5,9 +5,16 @@ import androidx.lifecycle.MutableLiveData
 import com.example.myapplication.domain.ShopItem
 import com.example.myapplication.domain.ShopListRepository
 
-class ShopListRepositoryImpl : ShopListRepository {
+object ShopListRepositoryImpl : ShopListRepository {
     private val shopList = mutableListOf<ShopItem>()
     val shopListLD = MutableLiveData<List<ShopItem>>()
+
+    init {
+        for (i in 0..10){
+            val shopItem = ShopItem("name",i,true)
+            shopList.add(shopItem)
+        }
+    }
 
     private var autoIncrement = 0
     override fun addShopItem(shopItem: ShopItem) {
