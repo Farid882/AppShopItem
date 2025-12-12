@@ -10,17 +10,12 @@ import com.example.myapplication.domain.GetShopListUseCase
 import com.example.myapplication.domain.ShopItem
 
 class MainViewModel : ViewModel() {
-    private val repository= ShopListRepositoryImpl
+    private val repository = ShopListRepositoryImpl
 
     private val deleteShopItemUseCase = DeleteShopItemUseCase(repository)
     private val editeShopItemUseCase = EditeShopItemUseCase(repository)
     private val getShopListUseCase = GetShopListUseCase(repository)
-    private val getShopItemUseCase = GetShopItemUseCase(repository)
 
-    val shopListLD = MutableLiveData<ShopItem>()
-
-    fun changeState(){
-        val list = getShopListUseCase
-    }
+    val shopListLD = getShopListUseCase.getShopList()
 
 }
