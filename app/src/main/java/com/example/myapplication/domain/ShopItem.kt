@@ -3,7 +3,7 @@ package com.example.myapplication.domain
 data class ShopItem(
     val name: String,
     val count:Int,
-    val isEnabled: Boolean,
+    val enabled: Boolean,
     var id:Int=UNDEFIYING_ID
 ){
     companion object{
