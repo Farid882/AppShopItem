@@ -6,7 +6,7 @@ import com.example.myapplication.domain.ShopItem
 import com.example.myapplication.domain.ShopListRepository
 
 object ShopListRepositoryImpl : ShopListRepository {
-    private val shopList = mutableListOf<ShopItem>()
+    private val shopList = sortedSetOf<ShopItem>({o1,o2->o1.id.compareTo(o2.id)})
     val shopListLD = MutableLiveData<List<ShopItem>>()
 
     init {
@@ -47,6 +47,6 @@ object ShopListRepositoryImpl : ShopListRepository {
     }
 
     fun updateList() {
-        shopListLD.value = shopList
+        shopListLD.value = shopList.toList()
     }
 }
