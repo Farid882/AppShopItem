@@ -18,4 +18,13 @@ class MainViewModel : ViewModel() {
 
     val shopListLD = getShopListUseCase.getShopList()
 
+    fun deleteShopItem(shopItem: ShopItem){
+        deleteShopItemUseCase.deleteShopItem(shopItem)
+    }
+
+    fun changeEnableState(shopItem: ShopItem){
+        val newItem = shopItem.copy(enabled = !shopItem.enabled)
+        editeShopItemUseCase.editeShopItem(newItem)
+    }
+
 }
